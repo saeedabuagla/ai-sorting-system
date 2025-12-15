@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}System Configuration{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3 style="margin-bottom: 20px;">System Configuration</h3>
+
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        <!-- Camera Settings -->
+        <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: var(--text-primary);">Camera Settings</h4>
+            <div class="grid-cols-2" style="gap: 20px;">
+                <div>
+                    <label class="stats-label" style="display: block; margin-bottom: 5px;">Camera Source</label>
+                    <select class="btn"
+                        style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); padding: 8px;">
+                        <option value="0">Default Camera (Index 0)</option>
+                        <option value="1">External Camera (Index 1)</option>
+                        <option value="rtsp">RTSP Stream</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="stats-label" style="display: block; margin-bottom: 5px;">Resolution</label>
+                    <select class="btn"
+                        style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); padding: 8px;">
+                        <option value="640x480">640x480</option>
+                        <option value="1280x720">1280x720 (HD)</option>
+                        <option value="1920x1080">1920x1080 (FHD)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detection Settings -->
+        <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
+            <h4 style="margin-bottom: 15px; color: var(--text-primary);">Detection Settings</h4>
+            <div class="grid-cols-2" style="gap: 20px;">
+                <div>
+                    <label class="stats-label" style="display: block; margin-bottom: 5px;">Confidence Threshold</label>
+                    <input type="range" min="1" max="100" value="50" style="width: 100%; margin-top: 10px;">
+                    <div style="text-align: right; margin-top: 5px; font-size: 0.9em; color: var(--text-secondary);">50%
+                    </div>
+                </div>
+                <div>
+                    <label class="stats-label" style="display: block; margin-bottom: 5px;">Model Path</label>
+                    <input type="text" value="yolov8n.pt"
+                        style="width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); padding: 8px; color: var(--text-primary); border-radius: 4px;">
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: right;">
+            <button class="btn btn-primary">Save Changes</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

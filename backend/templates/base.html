@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Sorter AI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <ion-icon name="cube-outline"></ion-icon>
+            <span>DateSorter</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item">
+                <a href="{% url 'index' %}" class="nav-link {% if page == 'dashboard' %}active{% endif %}">
+                    <ion-icon name="grid-outline"></ion-icon> Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'media_library' %}" class="nav-link {% if page == 'media_library' %}active{% endif %}">
+                    <ion-icon name="images-outline"></ion-icon> Media Library
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'configure' %}" class="nav-link {% if page == 'configure' %}active{% endif %}">
+                    <ion-icon name="settings-outline"></ion-icon> Configure
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <header class="header">
+            <h1 class="page-title">{% block title %}Dashboard{% endblock %}</h1>
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">
+                <ion-icon name="contrast-outline"></ion-icon>
+            </button>
+        </header>
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const target = current === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', target);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+django>=4.2
+djangorestframework
+opencv-python
+numpy
+ultralytics
+pymodbus
+pandas
+openpyxl
+websockets

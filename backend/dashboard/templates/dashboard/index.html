@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="grid-cols-2">
+    <!-- Video Feed -->
+    <div class="card">
+        <h3 style="margin-bottom: 15px;">Live Detection</h3>
+        <div class="video-container">
+            <!-- Streaming URL -->
+            <img src="/dashboard/video_feed" class="video-feed" alt="Video Feed - Waiting for connection..." onerror="this.src=''; this.alt='Camera Unavailable';">
+        </div>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button id="btn-start" class="btn btn-primary">
+                <ion-icon name="play-outline" style="vertical-align: middle;"></ion-icon> Start
+            </button>
+            <button id="btn-stop" class="btn" style="background: var(--danger-color); color: white;">
+                <ion-icon name="stop-outline" style="vertical-align: middle;"></ion-icon> Stop
+            </button>
+            <div style="margin-left: auto;">
+                 <label class="stats-label">Model: </label>
+                 <select class="btn" style="background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color);">
+                     <option>yolov8n.pt</option>
+                     <option>date_defect_v1.pt</option>
+                 </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats & Logs -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div class="grid-cols-2">
+            <div class="card">
+                <div class="stats-label">Total Processed</div>
+                <div class="stats-value" id="count-total">0</div>
+            </div>
+            <div class="card">
+                <div class="stats-label">Defects Found</div>
+                <div class="stats-value" id="count-defect" style="color: var(--danger-color);">0</div>
+            </div>
+            <div class="card">
+                <div class="stats-label">Current Class</div>
+                <div class="stats-value" id="current-class">-</div>
+            </div>
+            <div class="card">
+                <div class="stats-label">Confidence</div>
+                <div class="stats-value" id="current-conf" style="color: var(--success-color);">0%</div>
+            </div>
+        </div>
+        
+        <div class="card" style="flex: 1;">
+            <h3 style="margin-bottom: 10px;">System Log</h3>
+            <div style="height: 200px; overflow-y: auto; font-family: monospace; color: var(--text-secondary); font-size: 0.9rem;" id="system-log">
+                <div>[System] Dashboard initialized.</div>
+                <div>[System] Waiting for camera input...</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% load static %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
